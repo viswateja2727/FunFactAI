@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fun Fact Teller - Real AI Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-robot"></i> AI Fun Fact Teller</h1>
+            <p class="subtitle">Powered by Real AI • Learning Made Fun</p>
+            <div class="api-status">
+                <span id="api-status-indicator" class="status-offline">
+                    <i class="fas fa-circle"></i> Connecting to AI...
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <div class="course-card">
+                    <h2><i class="fas fa-graduation-cap"></i> AI Learning Journey</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                    <p>60% Complete • Module 3 of 5</p>
+                    
+                    <div class="module-section">
+                        <h3><i class="fas fa-list-ol"></i> Current Module: Neural Networks</h3>
+                        <div class="topic-list">
+                            <div class="topic completed">
+                                <span class="topic-title">✓ Introduction to Neural Networks</span>
+                                <button class="fun-fact-btn" data-topic="neural-networks-intro">
+                                    <i class="fas fa-lightbulb"></i> Get AI Fact
+                                </button>
+                            </div>
+                            <div class="topic completed">
+                                <span class="topic-title">✓ Activation Functions</span>
+                                <button class="fun-fact-btn" data-topic="activation-functions">
+                                    <i class="fas fa-lightbulb"></i> Get AI Fact
+                                </button>
+                            </div>
+                            <div class="topic completed active">
+                                <span class="topic-title">✓ Backpropagation</span>
+                                <button class="fun-fact-btn" data-topic="backpropagation">
+                                    <i class="fas fa-lightbulb"></i> Get AI Fact
+                                </button>
+                            </div>
+                            <div class="topic">
+                                <span class="topic-title">Convolutional Neural Networks</span>
+                                <span class="upcoming">Coming Soon</span>
+                            </div>
+                            <div class="topic">
+                                <span class="topic-title">Recurrent Neural Networks</span>
+                                <span class="upcoming">Coming Soon</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="extra-topics">
+                        <h4><i class="fas fa-plus-circle"></i> More AI Topics</h4>
+                        <div class="topic-tags">
+                            <button class="topic-tag-btn" data-topic="machine-learning">
+                                <i class="fas fa-cogs"></i> Machine Learning
+                            </button>
+                            <button class="topic-tag-btn" data-topic="robotics">
+                                <i class="fas fa-robot"></i> Robotics
+                            </button>
+                            <button class="topic-tag-btn" data-topic="default">
+                                <i class="fas fa-random"></i> Random AI Fact
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- <div class="simulation-controls">
+                        <h3><i class="fas fa-sliders-h"></i> AI Settings</h3>
+                        <div class="setting">
+                            <label for="creativity-slider">
+                                <i class="fas fa-brain"></i> Creativity Level
+                                <span id="creativity-value">High</span>
+                            </label>
+                            <input type="range" id="creativity-slider" min="1" max="10" value="8">
+                        </div>
+                        <div class="setting">
+                            <label>
+                                <i class="fas fa-bolt"></i> AI Model
+                            </label>
+                            <select id="ai-model">
+                                <option value="fast">Fast (GPT-3.5 Turbo)</option>
+                                <option value="smart">Smart (GPT-4)</option>
+                            </select>
+                        </div>
+                        <button id="simulate-completion" class="btn-simulate">
+                            <i class="fas fa-play-circle"></i> Simulate Topic Completion
+                        </button>
+                        <button id="test-api" class="btn-test">
+                            <i class="fas fa-plug"></i> Test AI Connection
+                        </button>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-avatar">
+                            <div class="ai-pulse"></div>
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="agent-info">
+                            <h2>Professor FactBot AI</h2>
+                            <p>Powered by OpenAI • Real-time AI Facts</p>
+                            <div class="ai-badge">
+                                <i class="fas fa-bolt"></i> LIVE AI
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fact-display">
+                        <div class="fact-header">
+                            <h3><i class="fas fa-star"></i> AI-Generated Fun Fact</h3>
+                            <div class="topic-tag" id="current-topic-tag">Choose a topic!</div>
+                        </div>
+                        
+                        <div class="fact-content" id="fact-display">
+                            <div class="welcome-message">
+                                <div class="ai-loading">
+                                    <i class="fas fa-robot"></i>
+                                    <i class="fas fa-sync fa-spin"></i>
+                                </div>
+                                <h3>Welcome to AI Fun Fact Teller! 🤖</h3>
+                                <p>Click any topic button to generate a <strong>real AI-powered fun fact</strong>!</p>
+                                <p>Each fact is generated live by artificial intelligence.</p>
+                                <div class="welcome-features">
+                                    <p><i class="fas fa-magic"></i> <strong>Real AI Magic:</strong> Every fact is unique!</p>
+                                    <p><i class="fas fa-bolt"></i> <strong>Live Generation:</strong> No pre-written facts!</p>
+                                    <p><i class="fas fa-child"></i> <strong>Kid-Friendly:</strong> Made for students!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="agent-indicator">
+                            <div class="typing-indicator hidden" id="typing-indicator">
+                                <div class="typing-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <p>AI is thinking of an amazing fact...</p>
+                                <div class="ai-thinking">
+                                    <i class="fas fa-microchip"></i>
+                                    <small>Using neural networks to create fun facts</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="fact-stats" id="fact-stats">
+                            <div class="stat">
+                                <i class="fas fa-bolt"></i>
+                                <span>AI Generated: <strong id="ai-count">0</strong></span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-history"></i>
+                                <span>Today: <strong id="today-count">0</strong></span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-brain"></i>
+                                <span>Tokens Used: <strong id="tokens-used">0</strong></span>
+                            </div>
+                        </div> -->
+
+                        <div class="fact-controls">
+                            <button id="new-fact" class="btn-primary" disabled>
+                                <i class="fas fa-sync-alt"></i> Generate New Fact
+                            </button>
+                            <button id="speak-fact" class="btn-secondary">
+                                <i class="fas fa-volume-up"></i> Read Aloud
+                            </button>
+                            <button id="favorite-fact" class="btn-secondary">
+                                <i class="far fa-heart"></i> Save
+                            </button>
+                            <button id="share-fact" class="btn-secondary">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                        </div>
+
+                        <div class="fact-history">
+                            <h4><i class="fas fa-history"></i> Recent AI Facts</h4>
+                            <div class="history-controls">
+                                <button id="clear-history" class="btn-small">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                                <!-- <button id="export-history" class="btn-small">
+                                    <i class="fas fa-download"></i> Export
+                                </button> -->
+                            </div>
+                            <ul id="fact-history-list">
+                                <!-- Will be populated by JavaScript -->
+                            </ul>
+                            <div class="api-info" id="api-info">
+                                <small><i class="fas fa-info-circle"></i> Connected to AI Service</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by OpenAI • AI Fun Fact Teller • Educational Prototype</p>
+            <p class="note">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Note: This uses real AI API calls. Each fact is generated on-demand.
+            </p>
+            <div class="footer-links">
+                <a href="#" id="view-api-status"><i class="fas fa-server"></i> API Status</a>
+                <a href="#" id="toggle-debug"><i class="fas fa-bug"></i> Debug Info</a>
+                <a href="#" id="reset-all"><i class="fas fa-redo"></i> Reset All</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Debug Panel (Hidden by Default) -->
+    <div class="debug-panel hidden" id="debug-panel">
+        <div class="debug-header">
+            <h4><i class="fas fa-bug"></i> AI Debug Information</h4>
+            <button id="close-debug">&times;</button>
+        </div>
+        <div class="debug-content">
+            <div class="debug-section">
+                <h5>API Connection</h5>
+                <pre id="api-debug-info">Loading...</pre>
+            </div>
+            <div class="debug-section">
+                <h5>Last Request</h5>
+                <pre id="last-request">No requests yet</pre>
+            </div>
+            <div class="debug-section">
+                <h5>Performance</h5>
+                <div id="performance-stats">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="script.js"></script>
+</body>
+</html>
